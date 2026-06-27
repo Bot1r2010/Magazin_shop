@@ -72,3 +72,4 @@ export default defineConfig([
 ])
 ```
 # Magazin_shop
+# Magazin_shop
