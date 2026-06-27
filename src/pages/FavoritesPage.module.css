@@ -1,0 +1,31 @@
+.page { background: #0A0A12; min-height: 100vh; padding-bottom: 80px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.header { padding: 32px 0 24px; }
+.title {
+  font-size: 1.6rem; font-weight: 800; color: #F1F5F9; margin: 0;
+  display: flex; align-items: center; gap: 12px;
+}
+.title span {
+  font-size: 0.8rem; font-weight: 500; color: rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.06); padding: 4px 12px;
+  border-radius: 20px; border: 1px solid rgba(255,255,255,0.08);
+}
+.grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 680px) { .grid { grid-template-columns: repeat(2,1fr); gap: 12px; } }
+
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 100px 24px; text-align: center;
+}
+.emptyHeart { font-size: 5rem; margin-bottom: 20px; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+.empty h2 { font-size: 1.4rem; color: #F1F5F9; margin: 0 0 8px; }
+.empty p { color: rgba(255,255,255,0.35); margin: 0 0 28px; font-size: 0.95rem; }
+.shopBtn {
+  padding: 13px 30px; background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  color: white; border: none; border-radius: 12px; font-size: 0.95rem;
+  font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.22s;
+  box-shadow: 0 4px 18px rgba(99,102,241,0.4);
+}
+.shopBtn:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(99,102,241,0.55); }

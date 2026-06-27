@@ -1,0 +1,141 @@
+.wrapper { overflow: hidden; position: relative; }
+
+.wrapper :global(.slick-dots) { bottom: 28px; z-index: 10; }
+.wrapper :global(.slick-dots li button:before) {
+  color: rgba(255,255,255,0.4); font-size: 8px;
+}
+.wrapper :global(.slick-dots li.slick-active button:before) {
+  color: white; font-size: 10px;
+}
+
+.slide {
+  position: relative; height: 560px; overflow: hidden;
+}
+
+.gradientBg {
+  position: absolute; inset: 0; z-index: 0;
+}
+
+.bgImg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; z-index: 1; opacity: 0.3;
+  filter: saturate(0.6);
+}
+
+.gridOverlay {
+  position: absolute; inset: 0; z-index: 2;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.overlay {
+  position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(90deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+}
+
+.content {
+  position: absolute; inset: 0; z-index: 4;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 0 100px; max-width: 680px;
+}
+
+/* Top badge */
+.topBadge {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  padding: 6px 14px; border-radius: 20px; width: fit-content;
+  margin-bottom: 22px; font-size: 0.78rem; color: rgba(255,255,255,0.8);
+  font-weight: 600; letter-spacing: 0.5px;
+}
+.dot {
+  width: 7px; height: 7px; background: #10B981;
+  border-radius: 50%; flex-shrink: 0;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.title {
+  font-size: 3.2rem; font-weight: 900; color: white;
+  margin: 0 0 14px; line-height: 1.08; letter-spacing: -1.5px;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+}
+
+.subtitle {
+  font-size: 1.05rem; color: rgba(255,255,255,0.72);
+  margin: 0 0 34px; line-height: 1.65; max-width: 460px;
+}
+
+.ctaRow { display: flex; gap: 12px; margin-bottom: 40px; }
+
+.btnPrimary {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 28px; background: white; color: #0F0F1A;
+  border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 800;
+  cursor: pointer; transition: all 0.25s; font-family: inherit;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+}
+.btnPrimary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+.btnPrimary:active { transform: translateY(-1px); }
+.arrow { transition: transform 0.2s; }
+.btnPrimary:hover .arrow { transform: translateX(4px); }
+
+.btnSecondary {
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.08); backdrop-filter: blur(10px);
+  color: white; border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 12px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: all 0.22s; font-family: inherit;
+}
+.btnSecondary:hover {
+  background: rgba(255,255,255,0.16);
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-2px);
+}
+
+/* Stats */
+.stats {
+  display: flex; align-items: center; gap: 20px;
+}
+.stat { text-align: center; }
+.stat strong { display: block; font-size: 1.2rem; color: white; font-weight: 800; }
+.stat span { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+.statLine { width: 1px; height: 28px; background: rgba(255,255,255,0.12); }
+
+/* Floating cards */
+.floatCard1, .floatCard2 {
+  position: absolute; z-index: 5;
+  background: rgba(15,15,25,0.7); backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 14px;
+  padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+  color: white; font-size: 0.8rem;
+  animation: floatAnim 3s ease-in-out infinite;
+}
+.floatCard1 { right: 120px; top: 28%; animation-delay: 0s; }
+.floatCard2 { right: 180px; bottom: 28%; animation-delay: 1.5s; }
+.floatCard1 span, .floatCard2 span { font-size: 1.5rem; }
+.floatCard1 strong, .floatCard2 strong { font-size: 0.82rem; color: white; }
+.floatCard1 small, .floatCard2 small { color: rgba(255,255,255,0.5); font-size: 0.72rem; }
+
+@keyframes floatAnim {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (max-width: 900px) {
+  .slide { height: 380px; }
+  .content { padding: 0 28px; }
+  .title { font-size: 2rem; }
+  .subtitle { font-size: 0.9rem; }
+  .floatCard1, .floatCard2 { display: none; }
+  .stats { display: none; }
+}

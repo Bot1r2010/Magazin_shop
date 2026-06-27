@@ -1,0 +1,39 @@
+.footer { background: #080810; color: rgba(255,255,255,0.4); border-top: 1px solid rgba(255,255,255,0.06); }
+.top { padding: 52px 0 40px; }
+.bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 18px 0; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; display: flex; gap: 48px; }
+.top .container { align-items: flex-start; }
+.bottom .container { justify-content: space-between; align-items: center; font-size: 0.78rem; }
+
+.brand { flex: 2; max-width: 260px; }
+.logo {
+  font-size: 1.3rem; font-weight: 900; margin-bottom: 12px;
+  background: linear-gradient(135deg, #A78BFA, #60A5FA);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.brand p { font-size: 0.82rem; line-height: 1.7; color: rgba(255,255,255,0.3); margin: 0 0 20px; }
+.social { display: flex; gap: 8px; }
+.socialBtn {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; font-size: 1rem; transition: all 0.22s;
+}
+.socialBtn:hover { background: rgba(99,102,241,0.2); border-color: rgba(99,102,241,0.4); transform: translateY(-3px); }
+
+.col { flex: 1; display: flex; flex-direction: column; gap: 10px; min-width: 110px; }
+.col h4 { color: rgba(255,255,255,0.7); font-size: 0.82rem; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+.col a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.82rem; transition: color 0.18s; }
+.col a:hover { color: #A78BFA; }
+
+.contacts { flex: 1.5; display: flex; flex-direction: column; gap: 10px; }
+.contacts h4 { color: rgba(255,255,255,0.7); font-size: 0.82rem; font-weight: 700; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.8px; }
+.contactItem { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+.payIcons { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+
+@media (max-width: 900px) {
+  .top .container { flex-wrap: wrap; gap: 28px; }
+  .brand { max-width: 100%; flex: 100%; }
+  .bottom .container { flex-direction: column; gap: 8px; text-align: center; }
+}

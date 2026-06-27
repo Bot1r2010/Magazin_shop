@@ -1,0 +1,25 @@
+.wrapper { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 50px; cursor: pointer; transition: all 0.2s;
+  font-family: inherit; white-space: nowrap;
+}
+.chip:hover {
+  background: rgba(99,102,241,0.15);
+  border-color: rgba(99,102,241,0.4);
+  color: #A5B4FC;
+  transform: translateY(-2px);
+}
+.active {
+  background: linear-gradient(135deg, #6366F1, #8B5CF6) !important;
+  border-color: transparent !important; color: white !important;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.4);
+  transform: translateY(-2px) !important;
+}
+.icon { font-size: 1.05rem; }
+.name { font-size: 0.875rem; font-weight: 600; color: rgba(255,255,255,0.75); }
+.active .name { color: white; }
